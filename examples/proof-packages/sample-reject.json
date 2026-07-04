@@ -1,0 +1,39 @@
+{
+  "proof_id": "cp_demo_reject",
+  "proof_version": "clearproof-envelope-v1",
+  "agent": {
+    "name": "ClearProof AI",
+    "service": "clearproof.clearing.v1"
+  },
+  "cap": {
+    "order_id": "mock_order_clearproof_003",
+    "negotiation_id": "mock_neg_clearproof_003",
+    "service_id": "clearproof.clearing.v1",
+    "sdk_methods_used": ["connectWebSocket", "negotiateOrder", "payOrder", "getDelivery", "deliverOrder"]
+  },
+  "request": {
+    "deliverable_type": "code",
+    "risk_tolerance": "low",
+    "acceptance_criteria_hash": "sha256:demo-reject-criteria"
+  },
+  "verdict": "REJECT",
+  "score": 38,
+  "checks": {
+    "schema": { "name": "schema", "status": "warn", "score": 70, "severity": "medium", "messages": ["No expected output schema supplied."], "metrics": {} },
+    "sources": { "name": "sources", "status": "pass", "score": 100, "severity": "info", "messages": ["No source minimum required."], "metrics": {} },
+    "artifacts": { "name": "artifacts", "status": "pass", "score": 100, "severity": "info", "messages": ["Artifact fingerprint generated."], "metrics": {} },
+    "data": { "name": "data", "status": "skip", "score": 100, "severity": "info", "messages": ["Data checks skipped."], "metrics": { "skipped": true } },
+    "code": { "name": "code", "status": "fail", "score": 20, "severity": "high", "messages": ["Potential hardcoded credential.", "References child process execution."], "metrics": { "triggered_patterns": ["hardcoded_secret", "child_process"] } },
+    "risk": { "name": "risk", "status": "fail", "score": 38, "severity": "high", "messages": ["High-severity check forces rejection."], "metrics": { "verdict": "REJECT" } }
+  },
+  "hashes": {
+    "input_sha256": "sha256:demo-reject-input",
+    "proof_sha256": "sha256:demo-reject-proof"
+  },
+  "evidence": [
+    { "type": "module_check", "module": "code", "status": "fail", "score": 20, "severity": "high" }
+  ],
+  "human_summary": "The deliverable should be rejected or disputed. ClearProof score 38 indicates serious verification risk.",
+  "limitations": ["Static code checks identify obvious risk but are not a complete security audit."],
+  "created_at": "2026-07-04T00:00:00.000Z"
+}

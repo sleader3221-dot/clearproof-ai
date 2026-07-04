@@ -1,0 +1,34 @@
+{
+  "deliverable_type": "data",
+  "artifact": {
+    "kind": "inline_json",
+    "mediaType": "application/json",
+    "content": [
+      { "source": "agent-a", "score": 91, "status": "ok" },
+      { "source": "agent-b", "score": 86, "status": "ok" },
+      { "source": "agent-c", "score": 88, "status": "ok" }
+    ]
+  },
+  "expected_schema": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["source", "score", "status"],
+      "properties": {
+        "source": { "type": "string" },
+        "score": { "type": "number" },
+        "status": { "type": "string" }
+      }
+    }
+  },
+  "acceptance_criteria": [
+    "Rows must have source, score, and status.",
+    "Dataset should not contain duplicate rows."
+  ],
+  "source_requirements": {
+    "min_sources": 0,
+    "allowed_domains": [],
+    "require_primary_sources": false
+  },
+  "risk_tolerance": "medium"
+}

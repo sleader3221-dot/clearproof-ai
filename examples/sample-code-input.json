@@ -1,0 +1,22 @@
+{
+  "deliverable_type": "code",
+  "artifact": {
+    "kind": "inline_code",
+    "mediaType": "text/typescript",
+    "content": "export function normalizeScore(score: number): number { return Math.max(0, Math.min(100, Math.round(score))); }"
+  },
+  "expected_schema": {
+    "type": "string",
+    "minLength": 20
+  },
+  "acceptance_criteria": [
+    "Code should avoid dynamic execution.",
+    "Code should not contain embedded secrets."
+  ],
+  "source_requirements": {
+    "min_sources": 0,
+    "allowed_domains": [],
+    "require_primary_sources": false
+  },
+  "risk_tolerance": "low"
+}

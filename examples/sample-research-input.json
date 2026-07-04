@@ -1,0 +1,23 @@
+{
+  "deliverable_type": "research",
+  "artifact": {
+    "kind": "inline_text",
+    "mediaType": "text/markdown",
+    "content": "CROO CAP standardizes agent commerce with discovery, negotiation, delivery verification, settlement, and reputation. Sources: https://cap.croo.network/ and https://github.com/CROO-Network/node-sdk. The requester needs an independent verifier before clearing an upstream agent deliverable."
+  },
+  "expected_schema": {
+    "type": "string",
+    "minLength": 80
+  },
+  "acceptance_criteria": [
+    "Must cite CROO CAP or SDK documentation.",
+    "Must explain why verification matters before settlement."
+  ],
+  "source_requirements": {
+    "min_sources": 2,
+    "allowed_domains": ["cap.croo.network", "github.com"],
+    "require_primary_sources": false
+  },
+  "risk_tolerance": "medium",
+  "upstream_cap_order_id": "upstream_demo_order_001"
+}

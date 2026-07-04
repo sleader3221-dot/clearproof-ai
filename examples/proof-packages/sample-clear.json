@@ -1,0 +1,40 @@
+{
+  "proof_id": "cp_demo_clear",
+  "proof_version": "clearproof-envelope-v1",
+  "agent": {
+    "name": "ClearProof AI",
+    "service": "clearproof.clearing.v1"
+  },
+  "cap": {
+    "order_id": "mock_order_clearproof_001",
+    "negotiation_id": "mock_neg_clearproof_001",
+    "service_id": "clearproof.clearing.v1",
+    "upstream_order_id": "upstream_demo_order_001",
+    "sdk_methods_used": ["connectWebSocket", "negotiateOrder", "payOrder", "getDelivery", "deliverOrder"]
+  },
+  "request": {
+    "deliverable_type": "research",
+    "risk_tolerance": "medium",
+    "acceptance_criteria_hash": "sha256:demo-clear-criteria"
+  },
+  "verdict": "CLEAR",
+  "score": 94,
+  "checks": {
+    "schema": { "name": "schema", "status": "pass", "score": 100, "severity": "info", "messages": ["Artifact matches expected schema."], "metrics": {} },
+    "sources": { "name": "sources", "status": "pass", "score": 95, "severity": "info", "messages": ["Source count satisfies minimum requirement."], "metrics": { "discovered_count": 2 } },
+    "artifacts": { "name": "artifacts", "status": "pass", "score": 100, "severity": "info", "messages": ["Artifact fingerprint generated."], "metrics": {} },
+    "data": { "name": "data", "status": "skip", "score": 100, "severity": "info", "messages": ["Data checks skipped for non-data deliverable."], "metrics": { "skipped": true } },
+    "code": { "name": "code", "status": "skip", "score": 100, "severity": "info", "messages": ["Code checks skipped for non-code deliverable."], "metrics": { "skipped": true } },
+    "risk": { "name": "risk", "status": "pass", "score": 94, "severity": "info", "messages": ["Weighted verification score is 94."], "metrics": { "verdict": "CLEAR" } }
+  },
+  "hashes": {
+    "input_sha256": "sha256:demo-clear-input",
+    "proof_sha256": "sha256:demo-clear-proof"
+  },
+  "evidence": [
+    { "type": "module_check", "module": "schema", "status": "pass", "score": 100, "severity": "info" }
+  ],
+  "human_summary": "The deliverable passed ClearProof verification with score 94. It is suitable to clear under the supplied risk policy.",
+  "limitations": ["Source availability can change after verification."],
+  "created_at": "2026-07-04T00:00:00.000Z"
+}
