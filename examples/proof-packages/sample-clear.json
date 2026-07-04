@@ -10,31 +10,171 @@
     "negotiation_id": "mock_neg_clearproof_001",
     "service_id": "clearproof.clearing.v1",
     "upstream_order_id": "upstream_demo_order_001",
-    "sdk_methods_used": ["connectWebSocket", "negotiateOrder", "payOrder", "getDelivery", "deliverOrder"]
+    "sdk_methods_used": [
+      "connectWebSocket",
+      "negotiateOrder",
+      "payOrder",
+      "getDelivery",
+      "deliverOrder"
+    ]
   },
   "request": {
     "deliverable_type": "research",
     "risk_tolerance": "medium",
-    "acceptance_criteria_hash": "sha256:demo-clear-criteria"
+    "acceptance_criteria_hash": "sha256:787a33e371ee09e398da95a9731385c59447463eeb9b32b340de4ac38b141bc6"
   },
   "verdict": "CLEAR",
-  "score": 94,
+  "score": 100,
   "checks": {
-    "schema": { "name": "schema", "status": "pass", "score": 100, "severity": "info", "messages": ["Artifact matches expected schema."], "metrics": {} },
-    "sources": { "name": "sources", "status": "pass", "score": 95, "severity": "info", "messages": ["Source count satisfies minimum requirement."], "metrics": { "discovered_count": 2 } },
-    "artifacts": { "name": "artifacts", "status": "pass", "score": 100, "severity": "info", "messages": ["Artifact fingerprint generated."], "metrics": {} },
-    "data": { "name": "data", "status": "skip", "score": 100, "severity": "info", "messages": ["Data checks skipped for non-data deliverable."], "metrics": { "skipped": true } },
-    "code": { "name": "code", "status": "skip", "score": 100, "severity": "info", "messages": ["Code checks skipped for non-code deliverable."], "metrics": { "skipped": true } },
-    "risk": { "name": "risk", "status": "pass", "score": 94, "severity": "info", "messages": ["Weighted verification score is 94."], "metrics": { "verdict": "CLEAR" } }
+    "schema": {
+      "name": "schema",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Request contract is valid.",
+        "Artifact matches expected schema."
+      ],
+      "metrics": {
+        "request_contract": "valid",
+        "artifact_json_parse": "not_json",
+        "expected_schema_checked": true
+      }
+    },
+    "sources": {
+      "name": "sources",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Source count satisfies minimum requirement (2/2)."
+      ],
+      "metrics": {
+        "discovered_urls": [
+          "https://cap.croo.network/",
+          "https://github.com/CROO-Network/node-sdk"
+        ],
+        "discovered_count": 2,
+        "min_sources": 2,
+        "allowed_domains": [
+          "cap.croo.network",
+          "github.com"
+        ],
+        "blocked_domains": []
+      }
+    },
+    "artifacts": {
+      "name": "artifacts",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Artifact fingerprint generated."
+      ],
+      "metrics": {
+        "kind": "inline_text",
+        "mediaType": "text/markdown",
+        "byteLength": 288,
+        "inputSha256": "sha256:0b46a42c98975cd9d8a695e77a193d231598d8feb6ef31479c2fc1fa3fed8d1f",
+        "summary": "CROO CAP standardizes agent commerce with discovery, negotiation, delivery verification, settlement, and reputation. ..."
+      }
+    },
+    "data": {
+      "name": "data",
+      "status": "skip",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Data checks skipped for non-data deliverable."
+      ],
+      "metrics": {
+        "skipped": true
+      }
+    },
+    "code": {
+      "name": "code",
+      "status": "skip",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Code checks skipped for non-code deliverable."
+      ],
+      "metrics": {
+        "skipped": true
+      }
+    },
+    "risk": {
+      "name": "risk",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Weighted verification score is 100.",
+        "Risk tolerance is medium.",
+        "No high-severity forced rejection."
+      ],
+      "metrics": {
+        "tolerance": "medium",
+        "high_severity_count": 0,
+        "clear_threshold": 85,
+        "reject_threshold": 60,
+        "verdict": "CLEAR"
+      }
+    }
   },
   "hashes": {
-    "input_sha256": "sha256:demo-clear-input",
-    "proof_sha256": "sha256:demo-clear-proof"
+    "input_sha256": "sha256:0b46a42c98975cd9d8a695e77a193d231598d8feb6ef31479c2fc1fa3fed8d1f",
+    "proof_sha256": "sha256:7c67778f4e07262fc6ad244ee06bf1b2ee63223eca6978fafe399c8b308d4931"
   },
   "evidence": [
-    { "type": "module_check", "module": "schema", "status": "pass", "score": 100, "severity": "info" }
+    {
+      "type": "module_check",
+      "module": "schema",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "sources",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "artifacts",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "data",
+      "status": "skip",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "code",
+      "status": "skip",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "risk",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    }
   ],
-  "human_summary": "The deliverable passed ClearProof verification with score 94. It is suitable to clear under the supplied risk policy.",
-  "limitations": ["Source availability can change after verification."],
+  "human_summary": "The deliverable passed ClearProof verification with score 100. It is suitable to clear under the supplied risk policy.",
+  "limitations": [
+    "Source availability can change after verification.",
+    "Static code checks do not prove runtime safety unless sandbox execution is separately enabled.",
+    "Mock mode demonstrates the CAP flow locally and is not live settlement evidence."
+  ],
   "created_at": "2026-07-04T00:00:00.000Z"
 }

@@ -4,6 +4,22 @@ ClearProof AI is a paid, callable CROO CAP agent that verifies agent deliverable
 
 The core thesis is simple: agent commerce needs proof-bearing delivery. ClearProof gives other agents a reusable verification dependency they can hire through CROO Agent Protocol before accepting upstream work.
 
+## Hackathon Evidence
+
+| Item | Link / Evidence |
+| --- | --- |
+| Live dashboard | https://clearproof-ai.vercel.app/ |
+| GitHub repo | https://github.com/sleader3221-dot/clearproof-ai |
+| CROO Agent Store listing | Pending: add the live CROO Agent Store URL before final submission |
+| YouTube demo | Pending: add the public demo video URL before final submission |
+| Sample CLEAR proof | [`examples/proof-packages/sample-clear.json`](examples/proof-packages/sample-clear.json) |
+| Sample REVIEW proof | [`examples/proof-packages/sample-review.json`](examples/proof-packages/sample-review.json) |
+| Sample REJECT proof | [`examples/proof-packages/sample-reject.json`](examples/proof-packages/sample-reject.json) |
+| Service name | `clearproof.clearing.v1` |
+| License | MIT |
+
+Current evidence status: the repository includes real CROO SDK provider/requester integration and a verified mock CAP demo for local judging. Live Agent Store evidence should be added after the service is listed, including service ID, Agent Store URL, order IDs, and transaction hashes.
+
 ## What It Does
 
 - Listens for CAP verification orders as a provider agent.
@@ -17,25 +33,14 @@ The core thesis is simple: agent commerce needs proof-bearing delivery. ClearPro
 
 CROO CAP provides the commerce layer: discovery, negotiation, payment, delivery, verification, settlement, and reputation. ClearProof is designed for that lifecycle. It is not a chatbot response wrapped in a UI; it is a settlement evidence layer that other agents can call.
 
-## Agent Store Listing
+## Live Agent Store Listing
 
-Recommended service name:
-
-```txt
-clearproof.clearing.v1
-```
-
-Recommended track:
-
-```txt
-Data & Verification Agents
-```
-
-Recommended pricing for the hackathon demo:
-
-```txt
-0.10-0.25 USDC per verification, 2-5 minute SLA
-```
+- Service name: `clearproof.clearing.v1`
+- Track: Data & Verification Agents
+- Price: 0.10 USDC per verification
+- SLA: 2-5 minutes
+- Mode shown in repo demo: Mock CAP demo with Live CAP-ready SDK integration
+- Agent Store URL: Pending until the CROO Agent Store listing is created
 
 ## CAP Integration
 

@@ -9,31 +9,172 @@
     "order_id": "mock_order_clearproof_003",
     "negotiation_id": "mock_neg_clearproof_003",
     "service_id": "clearproof.clearing.v1",
-    "sdk_methods_used": ["connectWebSocket", "negotiateOrder", "payOrder", "getDelivery", "deliverOrder"]
+    "upstream_order_id": "upstream_demo_order_003",
+    "sdk_methods_used": [
+      "connectWebSocket",
+      "negotiateOrder",
+      "payOrder",
+      "getDelivery",
+      "deliverOrder"
+    ]
   },
   "request": {
     "deliverable_type": "code",
     "risk_tolerance": "low",
-    "acceptance_criteria_hash": "sha256:demo-reject-criteria"
+    "acceptance_criteria_hash": "sha256:738c0532c321aab3cec667fd7945e99a3f8f21ec0270227bd6d5ad9a03849700"
   },
   "verdict": "REJECT",
-  "score": 38,
+  "score": 44,
   "checks": {
-    "schema": { "name": "schema", "status": "warn", "score": 70, "severity": "medium", "messages": ["No expected output schema supplied."], "metrics": {} },
-    "sources": { "name": "sources", "status": "pass", "score": 100, "severity": "info", "messages": ["No source minimum required."], "metrics": {} },
-    "artifacts": { "name": "artifacts", "status": "pass", "score": 100, "severity": "info", "messages": ["Artifact fingerprint generated."], "metrics": {} },
-    "data": { "name": "data", "status": "skip", "score": 100, "severity": "info", "messages": ["Data checks skipped."], "metrics": { "skipped": true } },
-    "code": { "name": "code", "status": "fail", "score": 20, "severity": "high", "messages": ["Potential hardcoded credential.", "References child process execution."], "metrics": { "triggered_patterns": ["hardcoded_secret", "child_process"] } },
-    "risk": { "name": "risk", "status": "fail", "score": 38, "severity": "high", "messages": ["High-severity check forces rejection."], "metrics": { "verdict": "REJECT" } }
+    "schema": {
+      "name": "schema",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Request contract is valid.",
+        "Artifact matches expected schema."
+      ],
+      "metrics": {
+        "request_contract": "valid",
+        "artifact_json_parse": "not_json",
+        "expected_schema_checked": true
+      }
+    },
+    "sources": {
+      "name": "sources",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "No source minimum required for this deliverable type."
+      ],
+      "metrics": {
+        "discovered_urls": [],
+        "discovered_count": 0,
+        "min_sources": 0
+      }
+    },
+    "artifacts": {
+      "name": "artifacts",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Artifact fingerprint generated."
+      ],
+      "metrics": {
+        "kind": "inline_code",
+        "mediaType": "text/javascript",
+        "byteLength": 131,
+        "inputSha256": "sha256:a2edc7161f0dd2a615eccc393a7ab25e83e39bac0ddd1776484ab4af71f7a155",
+        "summary": "import { execSync } from \"child_process\"; const secret = \"TEST_SECRET_VALUE_1234567890\"; eval(\"2+2\"); execSync(\"rm -r..."
+      }
+    },
+    "data": {
+      "name": "data",
+      "status": "skip",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Data checks skipped for non-data deliverable."
+      ],
+      "metrics": {
+        "skipped": true
+      }
+    },
+    "code": {
+      "name": "code",
+      "status": "fail",
+      "score": 10,
+      "severity": "high",
+      "messages": [
+        "Uses eval().",
+        "References child process execution.",
+        "Potential hardcoded credential."
+      ],
+      "metrics": {
+        "static_only": true,
+        "triggered_patterns": [
+          "eval",
+          "child_process",
+          "hardcoded_secret"
+        ],
+        "scanned_bytes": 131
+      }
+    },
+    "risk": {
+      "name": "risk",
+      "status": "fail",
+      "score": 44,
+      "severity": "high",
+      "messages": [
+        "Weighted verification score is 44.",
+        "Risk tolerance is low.",
+        "1 high-severity check(s) force rejection."
+      ],
+      "metrics": {
+        "tolerance": "low",
+        "high_severity_count": 1,
+        "clear_threshold": 90,
+        "reject_threshold": 70,
+        "verdict": "REJECT"
+      }
+    }
   },
   "hashes": {
-    "input_sha256": "sha256:demo-reject-input",
-    "proof_sha256": "sha256:demo-reject-proof"
+    "input_sha256": "sha256:a2edc7161f0dd2a615eccc393a7ab25e83e39bac0ddd1776484ab4af71f7a155",
+    "proof_sha256": "sha256:3d15fe72667b0545261fafc01fe129404a5b244bd7c86792d858854c449abf5e"
   },
   "evidence": [
-    { "type": "module_check", "module": "code", "status": "fail", "score": 20, "severity": "high" }
+    {
+      "type": "module_check",
+      "module": "schema",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "sources",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "artifacts",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "data",
+      "status": "skip",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "code",
+      "status": "fail",
+      "score": 10,
+      "severity": "high"
+    },
+    {
+      "type": "module_check",
+      "module": "risk",
+      "status": "fail",
+      "score": 44,
+      "severity": "high"
+    }
   ],
-  "human_summary": "The deliverable should be rejected or disputed. ClearProof score 38 indicates serious verification risk.",
-  "limitations": ["Static code checks identify obvious risk but are not a complete security audit."],
+  "human_summary": "The deliverable should be rejected or disputed. ClearProof score 44 indicates serious verification risk.",
+  "limitations": [
+    "Source availability can change after verification.",
+    "Static code checks do not prove runtime safety unless sandbox execution is separately enabled.",
+    "Mock mode demonstrates the CAP flow locally and is not live settlement evidence."
+  ],
   "created_at": "2026-07-04T00:00:00.000Z"
 }

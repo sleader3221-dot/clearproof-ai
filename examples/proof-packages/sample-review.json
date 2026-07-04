@@ -9,31 +9,164 @@
     "order_id": "mock_order_clearproof_002",
     "negotiation_id": "mock_neg_clearproof_002",
     "service_id": "clearproof.clearing.v1",
-    "sdk_methods_used": ["connectWebSocket", "negotiateOrder", "payOrder", "getDelivery", "deliverOrder"]
+    "upstream_order_id": "upstream_demo_order_002",
+    "sdk_methods_used": [
+      "connectWebSocket",
+      "negotiateOrder",
+      "payOrder",
+      "getDelivery",
+      "deliverOrder"
+    ]
   },
   "request": {
-    "deliverable_type": "data",
+    "deliverable_type": "mixed",
     "risk_tolerance": "medium",
-    "acceptance_criteria_hash": "sha256:demo-review-criteria"
+    "acceptance_criteria_hash": "sha256:313c3fc96884235624daee4f798b2983f4c4e48c2f749b4780450b3977aee64b"
   },
   "verdict": "REVIEW",
-  "score": 72,
+  "score": 78,
   "checks": {
-    "schema": { "name": "schema", "status": "pass", "score": 90, "severity": "low", "messages": ["Request contract is valid."], "metrics": {} },
-    "sources": { "name": "sources", "status": "pass", "score": 100, "severity": "info", "messages": ["No source minimum required."], "metrics": {} },
-    "artifacts": { "name": "artifacts", "status": "pass", "score": 100, "severity": "info", "messages": ["Artifact fingerprint generated."], "metrics": {} },
-    "data": { "name": "data", "status": "warn", "score": 62, "severity": "medium", "messages": ["Found null cells and duplicate rows."], "metrics": { "null_cells": 3, "duplicate_rows": 1 } },
-    "code": { "name": "code", "status": "skip", "score": 100, "severity": "info", "messages": ["Code checks skipped."], "metrics": { "skipped": true } },
-    "risk": { "name": "risk", "status": "warn", "score": 72, "severity": "medium", "messages": ["Weighted verification score is 72."], "metrics": { "verdict": "REVIEW" } }
+    "schema": {
+      "name": "schema",
+      "status": "pass",
+      "score": 88,
+      "severity": "low",
+      "messages": [
+        "Request contract is valid.",
+        "No expected output schema supplied; checked request contract only."
+      ],
+      "metrics": {
+        "request_contract": "valid"
+      }
+    },
+    "sources": {
+      "name": "sources",
+      "status": "fail",
+      "score": 50,
+      "severity": "medium",
+      "messages": [
+        "Missing 2 required source URL(s)."
+      ],
+      "metrics": {
+        "discovered_urls": [],
+        "discovered_count": 0,
+        "min_sources": 2
+      }
+    },
+    "artifacts": {
+      "name": "artifacts",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "Artifact fingerprint generated."
+      ],
+      "metrics": {
+        "kind": "inline_text",
+        "mediaType": "text/plain",
+        "byteLength": 112,
+        "inputSha256": "sha256:21de9a5824c606d2989641c1a3ecf346d74fbba9cb59060e2f4131f29d39f9b3",
+        "summary": "Unsupported settlement summary. It has no source URLs, no parseable JSON table, and no reproducibility evidence."
+      }
+    },
+    "data": {
+      "name": "data",
+      "status": "fail",
+      "score": 55,
+      "severity": "medium",
+      "messages": [
+        "No parseable JSON or CSV table found in artifact."
+      ],
+      "metrics": {
+        "format": "none"
+      }
+    },
+    "code": {
+      "name": "code",
+      "status": "pass",
+      "score": 100,
+      "severity": "info",
+      "messages": [
+        "No high-risk static code patterns detected."
+      ],
+      "metrics": {
+        "static_only": true,
+        "triggered_patterns": [],
+        "scanned_bytes": 112
+      }
+    },
+    "risk": {
+      "name": "risk",
+      "status": "warn",
+      "score": 78,
+      "severity": "medium",
+      "messages": [
+        "Weighted verification score is 78.",
+        "Risk tolerance is medium.",
+        "No high-severity forced rejection."
+      ],
+      "metrics": {
+        "tolerance": "medium",
+        "high_severity_count": 0,
+        "clear_threshold": 85,
+        "reject_threshold": 60,
+        "verdict": "REVIEW"
+      }
+    }
   },
   "hashes": {
-    "input_sha256": "sha256:demo-review-input",
-    "proof_sha256": "sha256:demo-review-proof"
+    "input_sha256": "sha256:21de9a5824c606d2989641c1a3ecf346d74fbba9cb59060e2f4131f29d39f9b3",
+    "proof_sha256": "sha256:1a01a09a626ecb2f38af9024e8f9eee3434cb986be9a5914d632d89d4f512ac7"
   },
   "evidence": [
-    { "type": "module_check", "module": "data", "status": "warn", "score": 62, "severity": "medium" }
+    {
+      "type": "module_check",
+      "module": "schema",
+      "status": "pass",
+      "score": 88,
+      "severity": "low"
+    },
+    {
+      "type": "module_check",
+      "module": "sources",
+      "status": "fail",
+      "score": 50,
+      "severity": "medium"
+    },
+    {
+      "type": "module_check",
+      "module": "artifacts",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "data",
+      "status": "fail",
+      "score": 55,
+      "severity": "medium"
+    },
+    {
+      "type": "module_check",
+      "module": "code",
+      "status": "pass",
+      "score": 100,
+      "severity": "info"
+    },
+    {
+      "type": "module_check",
+      "module": "risk",
+      "status": "warn",
+      "score": 78,
+      "severity": "medium"
+    }
   ],
-  "human_summary": "The deliverable needs review. ClearProof score 72 indicates partial evidence or moderate risk.",
-  "limitations": ["Data checks profile quality but do not prove source truth."],
+  "human_summary": "The deliverable needs review. ClearProof score 78 indicates partial evidence or moderate risk.",
+  "limitations": [
+    "Source availability can change after verification.",
+    "Static code checks do not prove runtime safety unless sandbox execution is separately enabled.",
+    "Mock mode demonstrates the CAP flow locally and is not live settlement evidence."
+  ],
   "created_at": "2026-07-04T00:00:00.000Z"
 }

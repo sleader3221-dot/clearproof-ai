@@ -22,7 +22,8 @@ export function scoreRisk(checks: ModuleCheck[], tolerance: RiskTolerance = 'med
   const weightedSum = activeChecks.reduce((sum, check) => sum + check.score * (WEIGHTS[check.name] ?? 0.1), 0);
   const totalWeight = activeChecks.reduce((sum, check) => sum + (WEIGHTS[check.name] ?? 0.1), 0);
   const highSeverityCount = checks.filter((check) => check.severity === 'high').length;
-  const score = totalWeight > 0 ? Math.round(weightedSum / totalWeight) : 100;
+  const baseScore = totalWeight > 0 ? Math.round(weightedSum / totalWeight) : 100;
+  const score = highSeverityCount > 0 ? Math.min(baseScore, 44) : baseScore;
   const thresholds = thresholdsFor(tolerance);
   const verdict: Verdict = highSeverityCount > 0 || score < thresholds.reject ? 'REJECT' : score >= thresholds.clear ? 'CLEAR' : 'REVIEW';
   const check = makeCheck(
